@@ -21,9 +21,9 @@ This is not security. The check runs in the browser, the passwords are in the pa
 
 Run in Figma on 2026-12-23: text under 12 px, text outside the frame, leftover scenario text, text contrast, text overlap, button size and column alignment. Results: no text under 12 px, nothing out of bounds, no leftover Gatineau/Ottawa/mph/°F text, no contrast failures on solid backgrounds (text over photos is not measured).
 
+Reflowed on 2026-12-23: the pilot brief/map split (HF 1 to 1e) moved from x 400 to the column 4 edge (390.7); the operator event-log/step-list split (all 47 screens) moved from x 760 to the column 7 edge (728).
+
 Known and left as is:
-- Pilot HF 1 to 1e: the brief/map split sits at x 400, 9 px off the nearest column edge.
-- Operator, all screens: the event-log/step-list split sits at x 760, off the 12-column grid.
 - Pilot HF 5b: the task menu covers part of the map labels (a pop-over, by design).
 - Crew HF 2b and 2d, pilot HF 4e to 4h: text boxes touch by a few px but the text itself does not collide.
 - Satellite imagery is real terrain, not a crash scene; weather and limits are assumed; the 10 s link-lost timer needs flight-operations confirmation.
