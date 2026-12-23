@@ -66,12 +66,14 @@ input{width:100%;min-height:40px;background:var(--bg);color:var(--text);border:1
 .log div{display:flex;gap:12px;padding:6px 12px;border-top:1px solid var(--line);font-size:13px}.log div:first-child{border-top:0}
 .log time{color:var(--mute);flex:none}.log em{font-style:normal;color:var(--mute);flex:none;min-width:58px}
 details.sec summary{cursor:pointer;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:4px 0;margin-bottom:8px}
+.toast.ok{background:#14181d;border-color:var(--line);color:var(--text)}.toast a{margin-left:8px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--redbg);border:1px solid #5a2a2e;color:var(--red);padding:10px 16px;border-radius:4px;z-index:9}
 .fine{color:var(--mute);font-size:12px;padding:0 24px 24px;max-width:90ch}
 dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:4px;max-width:min(92vw,1180px);padding:12px}
 dialog::backdrop{background:rgba(0,0,0,.7)}dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
 dialog .c{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
-</style></head><body>
+</style><script defer src="/_vercel/insights/script.js"></script>
+</head><body>
 <div class="login" id="login" hidden>
 <h1>EyesInSky live demo</h1>
 <p>Three consoles, one shared mission. Sign in as a role, then open the others in another tab or on your phone.</p>
@@ -86,7 +88,7 @@ dialog .c{display:flex;justify-content:space-between;align-items:center;gap:12px
 <div id="app" hidden>
 <div class="top"><b>EyesInSky</b><span class="mute">SAR-0417 · Neelum Valley, Kashmir · mock mission</span><span class="sp"></span>
 <span id="sync"><i class="dot"></i><span>Connecting</span></span><span id="who" class="mute"></span>
-<button class="sm" id="snd" type="button" aria-pressed="true">Tone on</button><button class="sm" id="out" type="button">Sign out</button></div>
+<button class="sm" id="rep" type="button">Save report</button><button class="sm" id="snd" type="button" aria-pressed="true">Tone on</button><button class="sm" id="out" type="button">Sign out</button></div>
 <div class="tabs" id="tabs" role="group" aria-label="View"></div>
 <div class="grid" id="grid"></div>
 <p class="fine">State is shared through a server (Vercel Blob), so every open console sees the same mission. Rules come from the notification model: priority, who must answer, timers, escalation. The map is a schematic, not real terrain. Reference links open the designed screen for that alert.</p>
@@ -104,7 +106,7 @@ const HP=[[70,300],[150,252],[262,172],[300,150],[400,210],[430,236],[70,300]],S
 const hhmm=t=>new Date(t).toTimeString().slice(0,8);
 const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const now=()=>Date.now()+off;
-function toast(m){const t=q('#toast');t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
+function toast(m){const t=q("#toast");t.className="toast";t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
 async function post(act){try{const r=await fetch('/api/mission',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(act)});const j=await r.json();if(j.now)off=j.now-Date.now();if(j.state)take(j.state);if(!r.ok)toast(j.error||'Failed')}catch(e){toast('No connection')}}
 async function poll(){try{const r=await fetch('/api/mission',{cache:'no-store'});const j=await r.json();off=j.now-Date.now();if(j.meta)M=j.meta;q('#sync').innerHTML='<i class="dot"></i><span>Live · '+j.store+'</span>';failed=0;take(j.state)}catch(e){failed++;q('#sync').innerHTML='<i class="dot off"></i><span>Offline, retrying</span>'}schedule()}
 function schedule(){clearTimeout(schedule.h);schedule.h=setTimeout(poll,document.hidden?8000:(failed?4000:1500))}
@@ -183,6 +185,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(d.act==='ack'||d.act==='resolve'){a.alert=d.alert;if(d.choice)a.choice=d.choice}
  if(d.act==='step')a.to=+d.to;if(d.act==='raise'){a.eid=d.eid;if(d.sim)a.sim=true}
  post(a)});
+q("#rep").onclick=async e=>{e.target.disabled=true;try{const r=await fetch("/api/report",{method:"POST"});const j=await r.json();if(!r.ok)throw 0;const t=q("#toast");t.innerHTML="";t.append("Report saved ("+j.items+" alerts). ");const a=document.createElement("a");a.href=j.url;a.target="_blank";a.rel="noopener";a.textContent="Open";t.append(a);t.className="toast ok";t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,8000)}catch(x){toast("Could not save the report")}e.target.disabled=false};
 q('#dx').onclick=()=>q('#dlg').close();
 function tabs(){const t=q('#tabs');t.textContent='';const items=user[4].length>1?[...user[4].map(k=>[k,RN[k]]),['all','All three side by side']]:[];
  items.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',view===k);b.onclick=()=>{view=k;tabs();render()};t.append(b)})}
