@@ -1,0 +1,965 @@
+{
+"ev": [
+[
+"E01",
+1,
+"Check requested",
+"operator",
+{
+"pilot": [
+3,
+"Verify",
+"1d",
+0,
+null
+]
+},
+[]
+],
+[
+"E02",
+1,
+"SCOUT-1 check failed",
+null,
+{
+"pilot": [
+2,
+"Review",
+"1e",
+1,
+null
+],
+"operator": [
+2,
+"Fix GPS",
+"1",
+1,
+null
+]
+},
+[]
+],
+[
+"E03",
+1,
+"Pre-flight complete",
+"pilot",
+{
+"operator": [
+3,
+"Open",
+"1a",
+0,
+null
+],
+"crew": [
+4,
+"",
+"1b",
+0,
+null
+]
+},
+[]
+],
+[
+"E04",
+1,
+"Crew checked in",
+"crew",
+{
+"operator": [
+3,
+"Open",
+"1",
+0,
+null
+],
+"pilot": [
+4,
+"",
+"1",
+0,
+null
+]
+},
+[]
+],
+[
+"E05",
+1,
+"Crew member missing",
+"crew",
+{
+"operator": [
+3,
+"Open",
+"1",
+0,
+null
+]
+},
+[]
+],
+[
+"E06",
+2,
+"Launch started",
+"pilot",
+{
+"operator": [
+3,
+"Open",
+"2",
+0,
+null
+],
+"crew": [
+3,
+"Open",
+"2b",
+0,
+null
+]
+},
+[]
+],
+[
+"E07",
+2,
+"Wind above limit, hold",
+null,
+{
+"pilot": [
+2,
+"Decide",
+"2k",
+1,
+300
+],
+"operator": [
+2,
+"Open",
+"2a",
+0,
+null
+]
+},
+[
+[
+300,
+[
+"pilot",
+"operator"
+],
+1
+]
+]
+],
+[
+"E08",
+2,
+"Route change proposed",
+"operator",
+{
+"pilot": [
+2,
+"Accept or decline",
+"2b",
+1,
+120
+]
+},
+[]
+],
+[
+"E09",
+2,
+"Crew move request",
+"crew",
+{
+"operator": [
+3,
+"Answer",
+"2",
+1,
+null
+]
+},
+[]
+],
+[
+"E10",
+2,
+"SCOUT-1 link lost",
+null,
+{
+"pilot": [
+1,
+"Open",
+"2g",
+1,
+10
+],
+"operator": [
+1,
+"Open",
+"3c",
+1,
+10
+],
+"crew": [
+3,
+"Open",
+"5j",
+0,
+null
+]
+},
+[
+[
+10,
+[
+"lead"
+],
+1
+]
+]
+],
+[
+"E11",
+3,
+"Extend search? decision",
+null,
+{
+"operator": [
+2,
+"Decide",
+"3a",
+1,
+1320
+]
+},
+[]
+],
+[
+"E12",
+3,
+"Image flagged by AI",
+null,
+{
+"operator": [
+3,
+"Review",
+"4",
+0,
+null
+],
+"pilot": [
+3,
+"Review",
+"3a",
+0,
+null
+]
+},
+[]
+],
+[
+"E13",
+3,
+"SCOUT-1 battery 30%",
+null,
+{
+"pilot": [
+2,
+"Open",
+"3d",
+0,
+null
+],
+"operator": [
+2,
+"Open",
+"7d",
+0,
+null
+]
+},
+[]
+],
+[
+"E14",
+3,
+"SCOUT-1 battery 15% forced return",
+null,
+{
+"pilot": [
+1,
+"Open",
+"3e",
+1,
+30
+],
+"operator": [
+1,
+"Open",
+"7d",
+1,
+30
+],
+"crew": [
+3,
+"Open",
+"7b",
+0,
+null
+]
+},
+[
+[
+30,
+[
+"lead"
+],
+1
+]
+]
+],
+[
+"E15",
+3,
+"Crew sighting report",
+"crew",
+{
+"operator": [
+2,
+"Review",
+"4",
+1,
+null
+],
+"pilot": [
+3,
+"Open",
+"3a",
+0,
+null
+]
+},
+[]
+],
+[
+"E16",
+4,
+"Crash site marked",
+"operator",
+{
+"pilot": [
+2,
+"Confirm",
+"4a",
+1,
+null
+]
+},
+[]
+],
+[
+"E17",
+4,
+"Crash site not sent",
+null,
+{
+"operator": [
+2,
+"Retry",
+"4e",
+1,
+null
+],
+"pilot": [
+3,
+"Open",
+"4h",
+0,
+null
+]
+},
+[]
+],
+[
+"E18",
+4,
+"Crash site confirmed",
+"pilot",
+{
+"operator": [
+3,
+"Open",
+"4i",
+0,
+null
+],
+"crew": [
+3,
+"Open",
+"4b",
+0,
+null
+]
+},
+[]
+],
+[
+"E19",
+4,
+"Crash mark declined",
+"pilot",
+{
+"operator": [
+2,
+"Review",
+"4j",
+1,
+null
+]
+},
+[]
+],
+[
+"E20",
+4,
+"Both acted on same image",
+null,
+{
+"operator": [
+3,
+"Open",
+"4k",
+0,
+null
+],
+"pilot": [
+3,
+"Open",
+"4j",
+0,
+null
+]
+},
+[]
+],
+[
+"E21",
+4,
+"Operator away, queue to pilot",
+null,
+{
+"pilot": [
+2,
+"Take queue",
+"4",
+1,
+null
+]
+},
+[]
+],
+[
+"E22",
+4,
+"Shift handover",
+"operator",
+{
+"operator": [
+3,
+"Accept",
+"4f",
+1,
+null
+]
+},
+[]
+],
+[
+"E23",
+5,
+"LZ scan started",
+"operator",
+{
+"pilot": [
+3,
+"Open",
+"5a",
+0,
+null
+],
+"crew": [
+3,
+"Open",
+"5b",
+0,
+null
+]
+},
+[]
+],
+[
+"E24",
+5,
+"Possible wire at LZ Alpha",
+null,
+{
+"operator": [
+2,
+"Open",
+"5c",
+1,
+null
+],
+"pilot": [
+2,
+"Open",
+"5a",
+1,
+null
+],
+"crew": [
+2,
+"Answer",
+"5c",
+1,
+180
+]
+},
+[
+[
+180,
+[
+"operator",
+"pilot"
+],
+2
+]
+]
+],
+[
+"E25",
+5,
+"Crew silent 120 s",
+null,
+{
+"operator": [
+2,
+"Escalate",
+"5g",
+1,
+null
+],
+"pilot": [
+2,
+"Open",
+"5a",
+0,
+null
+]
+},
+[]
+],
+[
+"E26",
+5,
+"Crew phone low or offline",
+null,
+{
+"operator": [
+3,
+"Open",
+"5e",
+0,
+null
+],
+"crew": [
+3,
+"Open",
+"5e",
+0,
+null
+]
+},
+[]
+],
+[
+"E27",
+5,
+"LZ changed to Bravo",
+"operator",
+{
+"crew": [
+2,
+"Open",
+"5i",
+1,
+null
+],
+"pilot": [
+2,
+"Open",
+"5c",
+1,
+null
+]
+},
+[]
+],
+[
+"E28",
+6,
+"Obstacle detected",
+null,
+{
+"pilot": [
+1,
+"Go around",
+"6a",
+1,
+15
+],
+"operator": [
+1,
+"Open",
+"6a",
+1,
+15
+],
+"crew": [
+2,
+"Open",
+"6g",
+0,
+null
+]
+},
+[
+[
+15,
+[
+"operator"
+],
+1
+]
+]
+],
+[
+"E29",
+6,
+"Go-around underway",
+"pilot",
+{
+"operator": [
+2,
+"Open",
+"6a",
+0,
+null
+],
+"crew": [
+2,
+"Open",
+"6g",
+0,
+null
+]
+},
+[
+[
+15,
+[
+"lead"
+],
+1
+]
+]
+],
+[
+"E30",
+6,
+"Crew answered not clear",
+"crew",
+{
+"pilot": [
+1,
+"Open",
+"6e",
+1,
+30
+],
+"operator": [
+2,
+"Open",
+"6a",
+0,
+null
+]
+},
+[
+[
+30,
+[
+"operator"
+],
+1
+]
+]
+],
+[
+"E31",
+6,
+"Pilot silent 60 s",
+null,
+{
+"crew": [
+2,
+"Open",
+"6e",
+0,
+null
+],
+"operator": [
+2,
+"Escalate",
+"5h",
+1,
+null
+]
+},
+[
+[
+60,
+[
+"operator"
+],
+1
+]
+]
+],
+[
+"E32",
+6,
+"Fuel check",
+null,
+{
+"pilot": [
+2,
+"Open",
+"6c",
+1,
+null
+]
+},
+[]
+],
+[
+"E33",
+6,
+"Crew emergency",
+"crew",
+{
+"pilot": [
+1,
+"Answer",
+"6g",
+1,
+20
+],
+"operator": [
+1,
+"Open",
+"6b",
+1,
+20
+]
+},
+[
+[
+20,
+[
+"operator"
+],
+1
+]
+]
+],
+[
+"E34",
+6,
+"Step changed with open item",
+null,
+{
+"pilot": [
+3,
+"Open",
+"6h",
+0,
+null
+],
+"operator": [
+3,
+"Open",
+"6c",
+0,
+null
+],
+"crew": [
+3,
+"Open",
+"6",
+0,
+null
+]
+},
+[]
+],
+[
+"E35",
+7,
+"Landed",
+"pilot",
+{
+"operator": [
+3,
+"Open",
+"7",
+0,
+null
+],
+"crew": [
+3,
+"Open",
+"6c",
+0,
+null
+]
+},
+[]
+],
+[
+"E36",
+7,
+"SCOUT-1 low battery on return",
+null,
+{
+"operator": [
+2,
+"Open",
+"7d",
+0,
+null
+],
+"pilot": [
+2,
+"Open",
+"7e",
+0,
+null
+]
+},
+[]
+],
+[
+"E37",
+7,
+"Lead confirmed on site",
+"crew",
+{
+"operator": [
+3,
+"Open",
+"7",
+0,
+null
+],
+"pilot": [
+3,
+"Open",
+"7",
+0,
+null
+]
+},
+[]
+],
+[
+"E38",
+7,
+"Mission ended",
+"operator",
+{
+"pilot": [
+3,
+"Open",
+"7a",
+0,
+null
+],
+"crew": [
+3,
+"Open",
+"7a",
+0,
+null
+]
+},
+[]
+],
+[
+"E39",
+7,
+"Updates received after no signal",
+null,
+{
+"crew": [
+4,
+"",
+"7c",
+0,
+null
+]
+},
+[]
+]
+],
+"policy": {
+"onexpiry": {
+"E07": "Hold continues; after 300 s pilot re-asked at P1",
+"E08": "Proposal lapses; operator sees 'not answered', plan unchanged",
+"E10": "At 10 s SCOUT-1 flies home on its own; lead told by voice",
+"E11": "Search ends at planned window; operator told",
+"E14": "Forced return continues; lead told",
+"E24": "Treated as 'not clear'; LZ Alpha held",
+"E28": "Go-around is automatic; pilot and operator see it done",
+"E30": "Treated as 'not clear'; helicopter holds",
+"E33": "Operator and lead voice-call the pilot; approvals stay paused"
+},
+"fallback": {
+"E24": "Queued on phone; operator told 'crew not reached' (E26); LZ treated not clear",
+"E27": "Queued on phone; operator told 'crew not reached'"
+},
+"rank": {
+"E33": 1,
+"E28": 2,
+"E10": 3,
+"E14": 4,
+"E30": 5
+},
+"p2_collapse": "4th and later P2 fold into one 'N cautions' band; open list shows all",
+"coalesce": "Same source + same screen within 10 s becomes one alert with a count",
+"dedupe": "Repeats of the same id update the live alert; no new banner or sound",
+"p1_channels": "Visual master-warning + steady tone + haptic; voice callout once on pilot headset",
+"stale": "Alert past expiry on reconnect shows as 'Missed' in the list, never as a live banner",
+"first_wins": "First actor locks the item; the second sees 'Already handled by <role> hh:mm' (E20)",
+"lead_escalation": "Terminal: mission lead by voice, shown as a 'Call lead' row, not an app alert",
+"step_clear": "On step change P3/P4 clear; P1/P2 stay and carry an 'open from step n' tag"
+}
+}

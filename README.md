@@ -27,3 +27,7 @@ Known and left as is:
 - Pilot HF 5b: the task menu covers part of the map labels (a pop-over, by design).
 - Crew HF 2b and 2d, pilot HF 4e to 4h: text boxes touch by a few px but the text itself does not collide.
 - Satellite imagery is real terrain, not a crash scene; weather and limits are assumed; the 10 s link-lost timer needs flight-operations confirmation.
+
+## Notifications and motion
+
+`notify/` holds the alert model (39 events, 4 priorities, per-role actions, escalation), the stress-test runner (`python notify/tests.py model2`, 0 failures) and `matrix.json`. Screens show one alert band where a P1/P2 alert applies; screens with no live alert carry none.
