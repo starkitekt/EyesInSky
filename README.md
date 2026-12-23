@@ -31,3 +31,7 @@ Known and left as is:
 ## Notifications and motion
 
 `notify/` holds the alert model (39 events, 4 priorities, per-role actions, escalation), the stress-test runner (`python notify/tests.py model2`, 0 failures) and `matrix.json`. Screens show one alert band where a P1/P2 alert applies; screens with no live alert carry none.
+
+## Live demo
+
+`/app/` is a working front-end on mock data. Pilot, operator and crew consoles share one mission held in Vercel Blob (`mission/state.json`). Rules come from `notify/matrix.json` via `lib/engine.js`: priorities, recipients, timers, expiry policy, first-actor-wins. A crew emergency (E33) reaches the pilot and operator with a server-timed 0:20 countdown. Run `npm test` for the engine tests. Without `BLOB_READ_WRITE_TOKEN` the API keeps state in memory. Demo sign-in is not secure.

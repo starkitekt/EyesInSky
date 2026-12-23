@@ -1,0 +1,23 @@
+{
+  "name": "eyesinsky",
+  "version": "1.0.0",
+  "description": "Design showcase of the v2 ops UI for a helicopter search-and-rescue mission with a scout drone: 150 screens across three roles (helicopter pilot tablet, drone operator desktop, ground crew mobile) and seven mission steps. Static site in `public/`; `SPEC.md` is the build spec.",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test tests/engine.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/starkitekt/EyesInSky.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/starkitekt/EyesInSky/issues"
+  },
+  "homepage": "https://github.com/starkitekt/EyesInSky#readme",
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}
