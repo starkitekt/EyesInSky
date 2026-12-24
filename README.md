@@ -23,10 +23,13 @@ The app is ready for a database but is not connected to one yet. Accounts are ch
 | `SESSION_SECRET` | Long random string used to sign session cookies. Required in production. |
 | `ADMIN_EMAIL` | Email address of the admin (mission lead) account. |
 | `ADMIN_PASSWORD` | Password of the admin account. Set it from your password manager, never in source code. |
+| `RESEND_API_KEY` | Resend API key for verification emails. Verification is on only when this and `MAIL_FROM` are both set. |
+| `MAIL_FROM` | Sender address for verification emails, on a domain verified in Resend. |
+| `APP_URL` | Public address of the app, used in emailed links. On Vercel it defaults to the production domain. |
 
 Without `DATABASE_URL`, sign-up is closed on the hosted site and only the admin account from `ADMIN_EMAIL` and `ADMIN_PASSWORD` can sign in. Once `DATABASE_URL` is set, the mission lead approves new accounts.
 
-Sign-in is the front page, `/`. Accounts are approved by the mission lead.
+Sign-in is the front page, `/`. Accounts are approved by the mission lead. With email verification on, a sign-up is stored only after the emailed link (valid 24 hours) is opened.
 
 ## Mission state
 
