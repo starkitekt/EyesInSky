@@ -1,202 +1,54 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EyesInSky · Live mission demo</title>
-<meta name="description" content="Three role consoles sharing one mission. A crew emergency reaches the pilot and operator with a live 20-second countdown.">
-<style>
-:root{--bg:#0b0e11;--panel:#14181d;--line:#262c33;--text:#e6e9ed;--mute:#9aa3ad;--amber:#ec9a3c;--blue:#4c90f0;--red:#fa999c;--redbg:#2a1517;--green:#7fd9a8}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif}
-.mono,.tm,time{font-family:"IBM Plex Mono",ui-monospace,Consolas,monospace}
-[hidden]{display:none!important}
-button{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:0 16px;cursor:pointer}
-button:hover{border-color:#3a424b}button.pri{background:#215db0;border-color:var(--blue)}button.warn{background:#7a4a10;border-color:var(--amber)}
-button.sm{min-height:32px;padding:0 12px;font-size:13px}button:disabled{opacity:.45;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
-a{color:var(--blue)}
-/* sign in */
-.login{max-width:440px;margin:0 auto;padding:64px 24px}
-.login h1{font-size:28px;margin:0 0 8px}.login p{color:var(--mute);margin:0 0 16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:16px;margin-bottom:16px}
-label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
-input{width:100%;min-height:40px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:0 12px;font:inherit;margin-bottom:12px}
-.err{color:var(--red);min-height:20px;margin:0 0 8px}
-.acct{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
-.acct:first-of-type{border-top:0}.acct span{display:block;color:var(--mute);font-size:12px}
-/* app chrome */
-.top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;padding:12px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
-.top b{font-weight:600}.top .sp{flex:1}.top .mute{color:var(--mute)}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px}.dot.off{background:var(--red)}
-.tabs{display:flex;gap:8px;padding:12px 24px 0}
-.tabs button[aria-pressed=true]{border-color:var(--blue);background:#215db0}
-.grid{display:grid;gap:16px;padding:16px 24px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
-.grid.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr))}
-.pane{border:1px solid var(--line);border-radius:4px;background:var(--bg);min-width:0}
-.ph{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
-.ph h2{font-size:16px;margin:0}.ph span{color:var(--mute);font-size:13px}
-.steps{display:flex;gap:4px;padding:12px 16px 0}
-.steps i{flex:1;height:4px;background:var(--line);border-radius:2px}.steps i.d{background:#3a424b}.steps i.c{background:var(--blue)}
-.stepl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px 12px}
-.stepl b{font-weight:600}.stepl .go{display:flex;gap:8px}
-/* alert band */
-.band{display:grid;grid-template-columns:1fr auto;gap:0 12px;margin:0 16px 12px;border:1px solid var(--line);border-radius:4px;background:var(--panel);overflow:hidden;animation:appear .12s ease-out}
-.band.p1{background:var(--redbg);border-color:#5a2a2e}.band.p2{border-color:#5a4020}.band.p3{border-color:#25416b}
-.band .bd{padding:12px 0 12px 16px}.band .lb{font-size:12px;letter-spacing:.06em;font-weight:600;color:var(--blue)}
-.band.p1 .lb{color:var(--red)}.band.p2 .lb{color:var(--amber)}.band.ok .lb{color:var(--green)}
-.band h3{margin:2px 0 4px;font-size:18px;font-weight:600}.band p{margin:0;color:var(--mute)}
-.band .rt{padding:12px 12px 12px 0;display:flex;flex-direction:column;align-items:flex-end;gap:8px;justify-content:center}
-.tm{font-size:28px;font-weight:600;line-height:1}.tm.a{color:var(--amber)}.tm.r{color:var(--red)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-@keyframes appear{from{opacity:0}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.band{animation:none}.mk{transition:none!important}}
-.p2n{margin:0 16px 12px;color:var(--amber);font-size:13px}
-/* map */
-.map{margin:0 16px 12px;border:1px solid var(--line);border-radius:4px;background:#0f1317}
-.map svg{display:block;width:100%;height:auto}
-.mk{transition:transform .8s linear}
-.cap{display:flex;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--line);color:var(--mute);font-size:12px}
-/* sections */
-.sec{margin:0 16px 12px}.sec h4{font-size:12px;letter-spacing:.06em;color:var(--mute);margin:0 0 8px;font-weight:600;text-transform:uppercase}
-.row{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:4px;margin-bottom:8px;background:var(--panel)}
-.row .tx{flex:1;min-width:0}.row .tx b{font-weight:500}.row .tx small{display:block;color:var(--mute)}
-.chip{display:inline-block;min-width:28px;text-align:center;font-size:12px;font-weight:600;padding:2px 6px;border-radius:3px;background:#1d242c;color:var(--blue)}
-.chip.c1{background:var(--redbg);color:var(--red)}.chip.c2{background:#2b2113;color:var(--amber)}.chip.c4{color:var(--mute)}
-.none{color:var(--mute);padding:8px 0}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.log{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
-.log div{display:flex;gap:12px;padding:6px 12px;border-top:1px solid var(--line);font-size:13px}.log div:first-child{border-top:0}
-.log time{color:var(--mute);flex:none}.log em{font-style:normal;color:var(--mute);flex:none;min-width:58px}
-details.sec summary{cursor:pointer;color:var(--mute);font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;padding:4px 0;margin-bottom:8px}
-.toast.ok{background:#14181d;border-color:var(--line);color:var(--text)}.toast a{margin-left:8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--redbg);border:1px solid #5a2a2e;color:var(--red);padding:10px 16px;border-radius:4px;z-index:9}
-.fine{color:var(--mute);font-size:12px;padding:0 24px 24px;max-width:90ch}
-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:4px;max-width:min(92vw,1180px);padding:12px}
-dialog::backdrop{background:rgba(0,0,0,.7)}dialog img{display:block;max-width:100%;max-height:78vh;margin:0 auto}
-dialog .c{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px}
-</style><script defer src="/_vercel/insights/script.js"></script>
-</head><body>
-<div class="login" id="login" hidden>
-<h1>EyesInSky live demo</h1>
-<p>Three consoles, one shared mission. Sign in as a role, then open the others in another tab or on your phone.</p>
-<form class="card" id="f" autocomplete="off" novalidate>
-<label for="u">Username</label><input id="u" autocapitalize="off" spellcheck="false">
-<label for="p">Password</label><input id="p" type="password">
-<p class="err" id="err" role="alert"></p><button class="pri" type="submit">Sign in</button>
-</form>
-<div class="card"><b>Demo accounts</b><div id="accts"></div></div>
-<p class="fine" style="padding:0">Demo only. Accounts are checked in your browser and the server trusts the role you send. Mission data is mock data.</p>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0e11">
+<title>E.I.S.</title>
+<meta name="description" content="E.I.S. search-and-rescue mission console for helicopter pilot, drone operator, ground crew and mission lead.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/app/app.css">
+<script defer src="/_vercel/insights/script.js"></script>
+<script defer src="/app/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#view" id="skip">Skip to content</a>
+<div id="boot" class="boot" role="status">Loading E.I.S.</div>
+<div id="shell" class="shell" hidden>
+  <nav class="nav" aria-label="Main">
+    <b class="brand">E.I.S.</b>
+    <ul id="navlist"></ul>
+    <div class="navfoot" id="navfoot"></div>
+  </nav>
+  <div class="main">
+    <header class="top">
+      <div class="ttl">
+        <h1 id="title" tabindex="-1">Mission</h1>
+        <p>SAR-0417 · Neelum Valley, Kashmir</p>
+      </div>
+      <div class="topr">
+        <div id="switcher" class="seg" role="group" aria-label="Console" hidden></div>
+        <span id="sync" class="sync"><i class="dot wait"></i><span>Connecting</span></span>
+      </div>
+    </header>
+    <p class="dbline" id="dbline" role="status" hidden>Database not connected</p>
+    <a class="pin" id="pin" href="#mission" hidden></a>
+    <main id="view" tabindex="-1"></main>
+  </div>
 </div>
-<div id="app" hidden>
-<div class="top"><b>EyesInSky</b><span class="mute">SAR-0417 · Neelum Valley, Kashmir · mock mission</span><span class="sp"></span>
-<span id="sync"><i class="dot"></i><span>Connecting</span></span><span id="who" class="mute"></span>
-<button class="sm" id="rep" type="button">Save report</button><button class="sm" id="snd" type="button" aria-pressed="true">Tone on</button><button class="sm" id="out" type="button">Sign out</button></div>
-<div class="tabs" id="tabs" role="group" aria-label="View"></div>
-<div class="grid" id="grid"></div>
-<p class="fine">State is shared through a server (Vercel Blob), so every open console sees the same mission. Rules come from the notification model: priority, who must answer, timers, escalation. The map is a schematic, not real terrain. Reference links open the designed screen for that alert.</p>
-</div>
-<dialog id="dlg"><img id="big" alt=""><div class="c"><span id="cap"></span><button id="dx" class="sm">Close</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dlgt">
+  <h2 id="dlgt"></h2>
+  <p id="dlgm"></p>
+  <form method="dialog" class="btns end">
+    <button class="btn quiet" value="no" autofocus>Cancel</button>
+    <button class="btn warn" value="yes" id="dlgy">Confirm</button>
+  </form>
+</dialog>
 <div class="toast" id="toast" role="alert" hidden></div>
-<script>
-const A=[['pilot','demo-pilot','Capt. R. Marlowe','Helicopter pilot',['pilot']],['operator','demo-operator','S. Okafor','Drone operator',['operator']],['crew','demo-crew','J. Alvarez','Ground crew',['crew']],['lead','demo-lead','Mission lead (review)','All roles',['pilot','operator','crew']]];
-const RN={pilot:'Helicopter pilot',operator:'Drone operator',crew:'Ground crew'};
-const PL={1:'WARNING',2:'CAUTION',3:'ADVISORY',4:'STATUS'};
-const q=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let user=null,view=null,S=null,M=null,SC=null,off=0,tone=true,ver=-1,lastP1=new Set(),ac=null,failed=0;
-// positions by step: [heli, scout]
-const HP=[[70,300],[150,252],[262,172],[300,150],[400,210],[430,236],[70,300]],SP=[[70,300],[160,240],[290,118],[330,100],[410,200],[430,222],[78,292]];
-const hhmm=t=>new Date(t).toTimeString().slice(0,8);
-const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const now=()=>Date.now()+off;
-function toast(m){const t=q("#toast");t.className="toast";t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,3500)}
-async function post(act){try{const r=await fetch('/api/mission',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(act)});const j=await r.json();if(j.now)off=j.now-Date.now();if(j.state)take(j.state);if(!r.ok)toast(j.error||'Failed')}catch(e){toast('No connection')}}
-async function poll(){try{const r=await fetch('/api/mission',{cache:'no-store'});const j=await r.json();off=j.now-Date.now();if(j.meta)M=j.meta;q('#sync').innerHTML='<i class="dot"></i><span>Live · '+j.store+'</span>';failed=0;take(j.state)}catch(e){failed++;q('#sync').innerHTML='<i class="dot off"></i><span>Offline, retrying</span>'}schedule()}
-function schedule(){clearTimeout(schedule.h);schedule.h=setTimeout(poll,document.hidden?8000:(failed?4000:1500))}
-function take(s){if(s.v===ver&&S)return;S=s;ver=s.v;render();tonecheck()}
-function resolver(eid){return M&&M.ev[eid]?M.ev[eid].owner:null}
-function ref(role,code){const x=SC&&SC[role]&&SC[role][code];return x?x:null}
-function open(role){// alerts open for a role, ranked
- const rk=id=>(M.rank[id]||99);
- return S.alerts.filter(a=>a.rec[role]&&a.status!=='resolved'&&a.rec[role].state!=='closed').sort((a,b)=>a.rec[role].pri-b.rec[role].pri||rk(a.eid)-rk(b.eid)||b.created-a.created)}
-function actions(a,role){
- const r=a.rec[role],own=resolver(a.eid),late=a.eid==='E33'&&a.status==='expired'&&role==='operator';
- if(a.status==='resolved')return '<span class="mono">Handled by '+a.resolvedBy+' '+hhmm(a.resolvedAt)+(a.choice?' · '+esc(a.choice):'')+'</span>';
- let h='';
- if(role===own||late){const ch=M.choices[a.eid]||[late?'Pilot reached by voice':r.action||'Done'];
-  h+=ch.map((c,i)=>'<button class="'+(i?'':'pri')+'" data-act="resolve" data-alert="'+a.id+'" data-choice="'+esc(c)+'">'+esc(c)+'</button>').join('')}
- else if(r.ack&&!r.seen)h+='<button class="pri" data-act="ack" data-alert="'+a.id+'">Acknowledge</button>';
- else if(r.seen&&r.ack)h+='<span class="mono">Acknowledged</span>';
- else h+='<button data-act="ack" data-alert="'+a.id+'">Dismiss</button>';
- const s=ref(role,r.target);if(s)h+='<button data-act="ref" data-role="'+role+'" data-code="'+r.target+'">HF '+r.target+'</button>';
- return h}
-function band(a,role){
- const r=a.rec[role],p=r.pri,exp=r.expAt&&a.status==='live',expired=a.status==='expired';
- const cls=expired?'p1':'p'+p;
- const tm=exp?'<div class="tm" data-exp="'+r.expAt+'"></div>':expired?'<div class="tm r">0:00</div>':'';
- const from=a.fromStep?' · open from step '+a.fromStep:'',cnt=a.count>1?' · ×'+a.count:'';
- const body=expired?'No answer. '+esc(a.onexpiry||''):(a.src?'Raised by '+esc(String(a.src).replace('sim:','simulator, via '))+' at '+hhmm(a.created):'Detected at '+hhmm(a.created))+(r.escalated?' · escalated':'')+(a.lead?' · lead called':'');
- return '<section class="band '+cls+'" aria-label="'+PL[p]+': '+esc(a.name)+'"><div class="bd"><div class="lb">'+(expired?'NO ANSWER':PL[p])+' · P'+p+'</div><h3>'+esc(a.name)+cnt+from+'</h3><p>'+body+'</p></div><div class="rt">'+tm+'<div class="acts">'+actions(a,role)+'</div></div></section>'}
-function mapSvg(){const st=S.step-1,h=HP[st],c=SP[st];
- return '<svg viewBox="0 0 640 360" role="img" aria-label="Schematic map of the search area"><rect width="640" height="360" fill="#0f1317"/>'+
- '<g fill="none" stroke="#1b2128" stroke-width="1.5"><path d="M0 90C120 60 200 120 320 70S520 30 640 80"/><path d="M0 140C130 110 210 170 330 120S520 80 640 130"/><path d="M0 190C140 160 220 220 340 170S520 130 640 180"/><path d="M0 240C140 210 230 270 350 220S520 190 640 230"/></g>'+
- '<path d="M30 360C120 300 200 330 290 270S440 250 640 300" fill="none" stroke="#243a52" stroke-width="6"/>'+
- '<circle cx="70" cy="300" r="8" fill="none" stroke="#9aa3ad"/><text x="84" y="304" fill="#9aa3ad" font-size="12">Base</text>'+
- '<g font-size="12" fill="#9aa3ad"><rect x="422" y="228" width="16" height="16" fill="none" stroke="'+(S.lz==='Alpha held'?'#ec9a3c':'#7fd9a8')+'"/><text x="444" y="242">LZ Alpha'+(S.lz==='Alpha held'?' (held)':'')+'</text><rect x="492" y="162" width="16" height="16" fill="none" stroke="#9aa3ad" stroke-dasharray="3 3"/><text x="514" y="176">LZ Bravo</text></g>'+
- (S.step>=3?'<g><path d="M322 92l16 16M338 92l-16 16" stroke="'+(S.step>=4?'#fa999c':'#ec9a3c')+'" stroke-width="2.5"/><text x="346" y="90" font-size="12" fill="#e6e9ed">'+(S.step>=4?'Crash site':'Candidate')+'</text></g>':'')+
- '<g class="mk" style="transform:translate('+c[0]+'px,'+c[1]+'px)"><path d="M0-8L7 6H-7Z" fill="#4c90f0"/><text x="10" y="4" font-size="11" fill="#4c90f0">SCOUT-1</text></g>'+
- '<g class="mk" style="transform:translate('+h[0]+'px,'+h[1]+'px)"><circle r="7" fill="#e6e9ed"/><text x="11" y="4" font-size="11" fill="#e6e9ed">Helicopter</text></g>'+
- '<g transform="translate(446 262)"><circle r="5" fill="#7fd9a8"/><text x="10" y="4" font-size="11" fill="#7fd9a8">Ground crew</text></g></svg>'}
-function pane(role){
- const ops=open(role),top=ops.find(a=>a.rec[role].pri<=2||a.status==='expired'),rest=ops.filter(a=>a!==top);
- const hist=S.alerts.filter(a=>a.rec[role]&&(a.status==='resolved'||(a.rec[role].state==='closed'))).slice(-6).reverse();
- const evs=Object.entries(M.ev).filter(([id,e])=>e.src===role).sort((a,b)=>a[1].step-b[1].step);
- const sim=Object.entries(M.ev).filter(([id,e])=>!e.src).sort((a,b)=>a[1].step-b[1].step);
- const paused=S.alerts.some(a=>a.eid==='E33'&&a.status!=='resolved');
- let h='<div class="pane" data-role="'+role+'"><div class="ph"><h2>'+RN[role]+'</h2><span>'+(role==='pilot'?'tablet':role==='operator'?'desktop':'mobile')+(paused?' · approvals paused':'')+'</span></div>';
- h+='<div class="steps">'+M.steps.map((x,i)=>'<i class="'+(i+1<S.step?'d':i+1===S.step?'c':'')+'"></i>').join('')+'</div>';
- h+='<div class="stepl"><span>Step <b>'+S.step+'</b> · '+esc(M.steps[S.step-1])+'</span>'+(role==='crew'?'':'<span class="go">'+(role==='operator'&&S.step>1?'<button class="sm" data-act="step" data-to="'+(S.step-1)+'">Back</button>':'')+(S.step<7?'<button class="sm pri" data-act="step" data-to="'+(S.step+1)+'">Next step</button>':'')+'</span>')+'</div>';
- if(top)h+=band(top,role);
- const p2=ops.filter(a=>a!==top&&a.rec[role].pri===2).length;
- h+='<div class="map">'+mapSvg()+'<div class="cap"><span>Neelum Valley · schematic</span><span>Route '+S.route+' · LZ '+esc(S.lz)+'</span></div></div>';
- h+='<div class="sec"><h4>Open items ('+ops.length+')</h4>';
- h+=rest.length?rest.map(a=>{const r=a.rec[role];return '<div class="row"><span class="chip c'+r.pri+'">P'+r.pri+'</span><div class="tx"><b>'+esc(a.name)+'</b><small>'+hhmm(a.created)+(a.fromStep?' · open from step '+a.fromStep:'')+(r.expAt&&a.status==='live'?' · <span class="tm" data-exp="'+r.expAt+'" style="font-size:inherit"></span>':'')+'</small></div><div class="btns">'+actions(a,role)+'</div></div>'}).join(''):'<div class="none">'+(top?'Only the alert above.':'Nothing open.')+'</div>';
- h+='</div>';
- if(hist.length)h+='<details class="sec"><summary>Closed ('+hist.length+')</summary>'+hist.map(a=>'<div class="row"><span class="chip c'+a.rec[role].pri+'">P'+a.rec[role].pri+'</span><div class="tx"><b>'+esc(a.name)+'</b><small>'+(a.status==='resolved'?'Handled by '+a.resolvedBy+' '+hhmm(a.resolvedAt)+(a.choice?' · '+esc(a.choice):''):'Missed '+hhmm(a.expiredAt||a.created))+'</small></div></div>').join('')+'</details>';
- h+='<div class="sec"><h4>Your actions</h4><div class="btns">'+evs.map(([id,e])=>'<button class="'+(e.step===S.step?'':'sm')+'" data-act="raise" data-eid="'+id+'"'+'>'+esc(e.name)+'</button>').join('')+'</div></div>';
- h+='<details class="sec"><summary>Scenario injector (simulated system events)</summary><div class="btns">'+sim.map(([id,e])=>'<button class="sm" data-act="raise" data-sim="1" data-eid="'+id+'">'+(e.step===S.step?'● ':'')+esc(e.name)+'</button>').join('')+'</div></details>';
- h+='<div class="sec"><h4>Activity</h4><div class="log">'+S.log.slice(-14).reverse().map(l=>'<div><time>'+hhmm(l.t)+'</time><em>'+esc(l.role||'')+'</em><span>'+esc(l.text)+'</span></div>').join('')+'</div></div>';
- return h+'</div>'}
-function render(){if(!user||!S||!M)return;const roles=view==='all'?user[4]:[view];
- const g=q('#grid');g.className='grid'+(roles.length>2?' three':'');
- const keep=[...document.querySelectorAll('details[open]')].map(d=>d.dataset.k||d.querySelector('summary').textContent);
- g.innerHTML=roles.map(pane).join('');
- g.querySelectorAll('details').forEach(d=>{if(keep.includes(d.querySelector('summary').textContent.replace(/\(\d+\)/,'').trim())||keep.includes(d.querySelector('summary').textContent))d.open=true});
- timers()}
-function timers(){document.querySelectorAll('.tm[data-exp]').forEach(e=>{const ms=+e.dataset.exp-now();e.textContent=fmt(ms);const s=Math.ceil(ms/1000);e.classList.toggle('r',s<=3);e.classList.toggle('a',s<=5&&s>3);
- if(ms<=0&&!timers.f){timers.f=1;setTimeout(()=>{timers.f=0;poll()},400)}})}
-setInterval(timers,250);
-function tonecheck(){const mine=user&&view!=='all'?[view]:user?user[4]:[];const ids=new Set();
- for(const a of S.alerts)for(const r of mine)if(a.rec[r]&&a.rec[r].pri===1&&a.status==='live'&&a.rec[r].state==='live'&&r!=='crew')ids.add(a.id);
- for(const id of ids)if(!lastP1.has(id)&&lastP1.size!==-1&&tonecheck.ready)beep();
- lastP1=ids;tonecheck.ready=1;
- if(mine.includes('crew')&&navigator.vibrate&&[...ids].length===0&&S.alerts.some(a=>a.rec.crew&&a.rec.crew.pri<=2&&a.status==='live'&&!a.rec.crew.seen&&Date.now()-a.created<3000))navigator.vibrate(200)}
-function beep(){if(!tone)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=660;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.5)}catch(e){}}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const p=b.closest('[data-role]'),role=b.dataset.role&&b.dataset.act==='ref'?b.dataset.role:(p&&p.dataset.role),d=b.dataset;
- if(d.act==='ref'){const x=ref(d.role,d.code);q('#big').src='../'+x.f;q('#big').alt=x.t;q('#cap').textContent='HF '+d.code+' · '+x.t+' · '+RN[d.role];q('#dlg').showModal();return}
- const a={role,type:d.act};
- if(d.act==='ack'||d.act==='resolve'){a.alert=d.alert;if(d.choice)a.choice=d.choice}
- if(d.act==='step')a.to=+d.to;if(d.act==='raise'){a.eid=d.eid;if(d.sim)a.sim=true}
- post(a)});
-q("#rep").onclick=async e=>{e.target.disabled=true;try{const r=await fetch("/api/report",{method:"POST"});const j=await r.json();if(!r.ok)throw 0;const t=q("#toast");t.innerHTML="";t.append("Report saved ("+j.items+" alerts). ");const a=document.createElement("a");a.href=j.url;a.target="_blank";a.rel="noopener";a.textContent="Open";t.append(a);t.className="toast ok";t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,8000)}catch(x){toast("Could not save the report")}e.target.disabled=false};
-q('#dx').onclick=()=>q('#dlg').close();
-function tabs(){const t=q('#tabs');t.textContent='';const items=user[4].length>1?[...user[4].map(k=>[k,RN[k]]),['all','All three side by side']]:[];
- items.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.textContent=l;b.setAttribute('aria-pressed',view===k);b.onclick=()=>{view=k;tabs();render()};t.append(b)})}
-function show(){q('#login').hidden=!!user;q('#app').hidden=!user;if(!user)return;view=user[4][0];
- q('#who').textContent=user[2]+' · '+user[3];tabs();
- if(!SC)fetch('screens.json').then(r=>r.json()).then(j=>{SC=j;render()});
- poll();addEventListener('visibilitychange',()=>{if(!document.hidden)poll()})}
-const ac_=q('#accts');A.forEach(a=>{const d=document.createElement('div');d.className='acct';d.innerHTML='<div><b></b><span class="mono"></span></div>';d.querySelector('b').textContent=a[3]+' · '+a[2];d.querySelector('span').textContent=a[0]+' / '+a[1];
- const b=document.createElement('button');b.type='button';b.className='sm';b.textContent='Use';b.setAttribute('aria-label','Fill the '+a[3]+' account');b.onclick=()=>{q('#u').value=a[0];q('#p').value=a[1]};d.append(b);ac_.append(d)});
-q('#f').onsubmit=e=>{e.preventDefault();const a=A.find(x=>x[0]===q('#u').value.trim().toLowerCase()&&x[1]===q('#p').value);if(!a){q('#err').textContent='Username or password not recognised.';return}sessionStorage.setItem('eis',a[0]);q('#p').value='';user=a;show()};
-q('#out').onclick=()=>{sessionStorage.removeItem('eis');location.reload()};
-q('#snd').onclick=e=>{tone=!tone;e.target.setAttribute('aria-pressed',tone);e.target.textContent=tone?'Tone on':'Tone off'};
-user=A.find(x=>x[0]===sessionStorage.getItem('eis'))||null;show();
-</script></body></html>
+<div class="sr" id="announce" aria-live="assertive"></div>
+<noscript><p class="boot">E.I.S. needs JavaScript.</p></noscript>
+</body>
+</html>

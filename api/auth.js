@@ -1,0 +1,61 @@
+'use strict';
+const auth = require('../lib/auth');
+const db = require('../lib/db');
+const limiter = require('../lib/ratelimit');
+const { handler, out, body } = require('../lib/http');
+
+const WINDOW = 15 * 60 * 1000;
+const perAccount = limiter(10, WINDOW), perAddress = limiter(50, WINDOW), signups = limiter(10, WINDOW);
+const SIGNUP_ROLES = ['pilot', 'operator', 'crew']; // a lead is never self-registered
+const BAD_LOGIN = 'Email or password not recognised.';
+
+const address = req => String(req.headers['x-forwarded-for'] || (req.socket && req.socket.remoteAddress) || '').split(',')[0].trim();
+const text = v => (typeof v === 'string' ? v : '');
+
+async function login(req, res, b) {
+  const email = text(b.email).trim().toLowerCase(), password = text(b.password);
+  if (!email || !password || email.length > 254 || password.length > 200) return out(res, 400, { error: 'Enter your email and password.' });
+  const ip = address(req), key = ip + ' ' + email;
+  if (!perAddress.take(ip) || !perAccount.take(key)) return out(res, 429, { error: 'Too many attempts. Try again in a few minutes.' });
+  auth.secret(); // fail before checking anything if sessions cannot be signed
+  const found = await auth.checkLogin(email, password);
+  if (!found) return out(res, 401, { error: BAD_LOGIN });
+  const { user } = found;
+  // only someone who knows the password learns the account status
+  if (user.status === 'pending') return out(res, 403, { error: 'Your account is waiting for approval by the mission lead.' });
+  if (user.status !== 'active') return out(res, 403, { error: 'This account is disabled.' });
+  perAccount.clear(key);
+  perAddress.refund(ip); // a whole team can share one address: only failures count
+  auth.startSession(req, res, user);
+  return out(res, 200, { user: auth.publicUser(user) });
+}
+
+async function signup(req, res, b) {
+  if (process.env.VERCEL && !db.connected) return out(res, 503, { error: 'Accounts open once the database is connected.' });
+  const email = text(b.email).trim().toLowerCase(), password = text(b.password), name = text(b.name).trim(), role = text(b.role);
+  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return out(res, 400, { error: 'Enter a valid email address.' });
+  if (!name || name.length > 80) return out(res, 400, { error: 'Enter your name (up to 80 characters).' });
+  if (password.length < 8 || password.length > 200) return out(res, 400, { error: 'Password must be 8 to 200 characters.' });
+  if (!SIGNUP_ROLES.includes(role)) return out(res, 400, { error: 'Choose pilot, operator or crew.' });
+  if (!signups.take(address(req))) return out(res, 429, { error: 'Too many attempts. Try again in a few minutes.' });
+  const exists = () => out(res, 409, { error: 'An account with that email already exists.' });
+  const a = auth.admin();
+  if (a && a.email === email) return exists();
+  try {
+    await db.createUser({ email, name, role, passwordHash: await auth.hashPassword(password), status: 'pending' });
+  } catch (e) {
+    if (e.code === 'EEXISTS') return exists();
+    throw e;
+  }
+  return out(res, 200, { pending: true });
+}
+
+module.exports = handler({}, async (req, res) => {
+  if (req.method === 'GET') return out(res, 200, { user: await auth.currentUser(req), database: db.connected });
+  const b = body(req);
+  if (!b) return out(res, 400, { error: 'Bad request' });
+  if (b.action === 'login') return login(req, res, b);
+  if (b.action === 'signup') return signup(req, res, b);
+  if (b.action === 'logout') { auth.endSession(req, res); return out(res, 200, { user: null }); }
+  return out(res, 400, { error: 'Unknown action' });
+});

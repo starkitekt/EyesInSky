@@ -1,21 +1,36 @@
-# EyesInSky
+# E.I.S.
 
-Design showcase of the v2 ops UI for a helicopter search-and-rescue mission with a scout drone: 150 screens across three roles (helicopter pilot tablet, drone operator desktop, ground crew mobile) and seven mission steps. Static site in `public/`; `SPEC.md` is the build spec.
+Search-and-rescue mission app for a helicopter sortie with a scout drone. Three roles (helicopter pilot tablet, drone operator desktop, ground crew mobile) share one mission through seven mission steps, 150 designed screens and a shared alert model. Static pages live in `public/`; the mission API is in `api/` and `lib/`; `SPEC.md` is the build spec.
 
 The Neelum Valley setting, coordinates, weather values and operating limits are assumed and must be confirmed by a flight-operations lead before real use. Aerial terrain imagery: DVIDS "Landslide, Neelum River, Pakistan" (public domain).
 
-## Demo sign-in
+## Status
 
-The site opens on a sign-in page. Four made-up accounts are listed on it:
+The app is ready for a database but is not connected to one yet. Accounts are checked on the server, and only the admin account from environment variables can sign in until a database is configured. No production certification, real drone integration or real terrain integration is included.
 
-| Role | Username | Password |
-|---|---|---|
-| Helicopter pilot | `pilot` | `demo-pilot` |
-| Drone operator | `operator` | `demo-operator` |
-| Ground crew | `crew` | `demo-crew` |
-| Mission lead (all roles) | `lead` | `demo-lead` |
+## Setup
 
-This is not security. The check runs in the browser, the passwords are in the page source, and the screen images are public files. The accounts only choose which role's screens are shown.
+1. Install dependencies: `npm install`
+2. Copy the variables below into a local `.env` file (or the hosting provider's environment settings).
+3. Create the database tables: `npm run db:setup`
+4. Run the tests: `npm test`
+
+### Environment variables
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Connection string for the Postgres database that stores accounts and sessions. |
+| `SESSION_SECRET` | Long random string used to sign session cookies. Required in production. |
+| `ADMIN_EMAIL` | Email address of the admin (mission lead) account. |
+| `ADMIN_PASSWORD` | Password of the admin account. Set it from your password manager, never in source code. |
+
+Without `DATABASE_URL`, sign-up is closed on the hosted site and only the admin account from `ADMIN_EMAIL` and `ADMIN_PASSWORD` can sign in. Once `DATABASE_URL` is set, the mission lead approves new accounts.
+
+Sign-in is the front page, `/`. Accounts are approved by the mission lead.
+
+## Mission state
+
+The pilot, operator and crew consoles share one mission. Rules come from `notify/matrix.json` via `lib/engine.js`: priorities, recipients, timers, expiry policy and first-actor-wins. A crew emergency (E33) reaches the pilot and operator with a server-timed 0:20 countdown. `lib/store.js` keeps mission state in memory unless `BLOB_READ_WRITE_TOKEN` is set, in which case it uses Vercel Blob (`mission/state.json`).
 
 ## Checks on the 150 screens
 
@@ -31,7 +46,3 @@ Known and left as is:
 ## Notifications and motion
 
 `notify/` holds the alert model (39 events, 4 priorities, per-role actions, escalation), the stress-test runner (`python notify/tests.py model2`, 0 failures) and `matrix.json`. Screens show one alert band where a P1/P2 alert applies; screens with no live alert carry none.
-
-## Live demo
-
-`/app/` is a working front-end on mock data. Pilot, operator and crew consoles share one mission held in Vercel Blob (`mission/state.json`). Rules come from `notify/matrix.json` via `lib/engine.js`: priorities, recipients, timers, expiry policy, first-actor-wins. A crew emergency (E33) reaches the pilot and operator with a server-timed 0:20 countdown. Run `npm test` for the engine tests. Without `BLOB_READ_WRITE_TOKEN` the API keeps state in memory. Demo sign-in is not secure.
