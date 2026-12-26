@@ -261,6 +261,17 @@
   }
   foldMenu();
 
+  // bright light: a high-contrast mode, remembered on this device
+  function glare(on) {
+    document.documentElement.toggleAttribute('data-glare', on);
+    document.getElementById('glare').setAttribute('aria-pressed', String(on));
+  }
+  document.getElementById('glare').addEventListener('click', () => {
+    const on = !document.documentElement.hasAttribute('data-glare');
+    glare(on); store('eis-glare', on ? '1' : '0');
+  });
+  glare(store('eis-glare') === '1');
+
   function mapFigure(alert) {
     const i = Math.min(Math.max(Number(S.step) - 1, 0), 6), h = HP[i], c = SP[i], held = S.lz === 'Alpha held';
     const svg = '<svg viewBox="0 0 640 360" role="img" aria-label="Terrain map of the Neelum Valley search area, step ' + (i + 1) + '"><image href="/app/neelum.jpg" width="640" height="360" preserveAspectRatio="xMidYMid slice"/>' +
@@ -673,6 +684,7 @@
       consoleView = SHORT[saved] ? saved : 'overview';
       q('#switcher').innerHTML = [...ROLES, 'overview'].map(v => '<button type="button" data-console="' + v + '">' + SHORT[v] + '</button>').join('');
     } else consoleView = user.role;
+    if (user.role === 'pilot' || user.role === 'crew') document.documentElement.dataset.gloved = '';
     q('#navfoot').innerHTML = '<b>' + esc(user.name) + '</b>' + esc(RN[user.role]);
     q('#boot').hidden = true;
     q('#shell').hidden = false;

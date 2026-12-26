@@ -285,3 +285,30 @@ dialog[open]::backdrop{opacity:1}
   .console:not(.compact) .band>.tm{font-size:72px}
   .console.crew:not(.compact) .do>.btns>.btn{flex:1 1 100%}
 }
+
+/* gloves: 80px is 15mm at 132px per inch (10.9in tablet), for the two roles that wear them */
+.console:is(.pilot,.crew):not(.compact) :is(.btn,summary,.check),:root[data-gloved] :is(.nav a,.top button){min-height:80px!important}
+.console:is(.pilot,.crew):not(.compact) .btn{min-width:80px}
+
+/* bright light: black on white only, so text holds 4.5:1 with reflected light at 20% of display white. Status is carried by words and borders. */
+:root[data-glare]{color-scheme:light;
+  --bg:#fff;--panel:#fff;--raise:#fff;--line:#000;--line2:#000;--text:#000;--mute:#000;--amber:#000;--blue:#000;--btn:#000;--cta:#000;--ctaink:#fff;--key:#fff;--keyline:#000;
+  --red:#000;--redbg:#fff;--redline:#000;--amberbg:#fff;--amberline:#000;--bluebg:#fff;--blueline:#000;--green:#000}
+:root[data-glare] body{font-weight:600}
+:root[data-glare] .btn{border-width:2px}
+:root[data-glare] #glare[aria-pressed=true],:root[data-glare] .btn:is(.pri,.warn),:root[data-glare] .seg button[aria-pressed=true]{background:#000;border-color:#000;color:#fff}
+:root[data-glare] .btn:not(.pri,.warn):hover{background:#fff;box-shadow:inset 0 0 0 2px #000}
+:root[data-glare] .btn.quiet{color:#000;text-decoration:underline}
+:root[data-glare] .btn:disabled{opacity:1;border-style:dashed;background:#fff;color:#000}
+:root[data-glare] .chip{background:#fff;color:#000;border:1px solid #000}
+:root[data-glare] .band:is(.p1,.p2){border-width:6px}
+:root[data-glare] .badge{border:2px solid #000;background:#fff;color:#000}
+:root[data-glare] .badge.p1{background:#000;color:#fff}
+:root[data-glare] .toast{background:#000;border-color:#000;color:#fff}
+:root[data-glare] .map{background:#fff}
+:root[data-glare] .map svg{filter:grayscale(1) invert(1) contrast(1.6)}
+:root[data-glare] .map image{opacity:.35}
+@media(min-width:900px){:root[data-gloved] .shell.mini{grid-template-columns:96px minmax(0,1fr)}}
+:root[data-glare] .nav a:is([aria-current],.on){background:#000;color:#fff}
+:root[data-glare] .map image{opacity:.6}
+:root[data-glare] .steps li.c span{background:#000;border-color:#000;color:#fff}
